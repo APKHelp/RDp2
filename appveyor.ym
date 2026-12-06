@@ -1,0 +1,23 @@
+# AppVeyor RDP - ProxyPilot test
+# GitHub wala code isme nahi chalega, ye AppVeyor ke liye modified hai.
+# Public repo banao, ye file repo root mein dalo, naam: appveyor.yml
+# RDP password YAML mein MAT dalo - AppVeyor project Settings > Environment variables
+# mein APPVEYOR_RDP_PASSWORD set karo, e.g. RdpApp2026!Win
+# RDP username: appveyor
+# RDP details build log mein aayenge, IP:port wahan se lo.
+# Session max 60 min, is file mein 55 min hold hai, phir dobara build run karo.
+
+version: 1.0.{build}
+image: Visual Studio 2022
+
+environment:
+  # APPVEYOR_RDP_PASSWORD yahan mat likho, UI mein set karo (public repo hai)
+
+init:
+  - ps: iex ((new-object net.webclient).DownloadString('https://raw.githubusercontent.com/appveyor/ci/master/scripts/enable-rdp.ps1'))
+
+build_script:
+  - ps: Start-Sleep -Seconds 3300
+
+on_finish:
+  - ps: $blockRdp = $true; iex ((new-object net.webclient).DownloadString('https://raw.githubusercontent.com/appveyor/ci/master/scripts/enable-rdp.ps1'))
